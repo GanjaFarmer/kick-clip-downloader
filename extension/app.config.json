@@ -1,0 +1,125 @@
+{
+  "appId": "kick-clip",
+  "folderName": "kick-clip-downloader",
+  "family": "media-provider",
+  "generatedAt": "2026-11-07T18:39:51.795Z",
+  "sourceAppFolder": "factory/neutral-base/files",
+  "candidateFolder": "apps/generated-candidates/kick-clip-downloader",
+  "sourceAdapter": "factory/templates/kick-clip-adapter-seed.json",
+  "templateAppId": "neutral-base",
+  "manifest": {
+    "name": "Kick Clip Downloader",
+    "description": "Download Kick VODs and clips as MP4. Fast, private, one click.",
+    "version": "1.0.7",
+    "permissions": [
+      "downloads",
+      "activeTab",
+      "storage",
+      "notifications",
+      "contextMenus",
+      "tabs",
+      "scripting",
+      "offscreen",
+      "declarativeNetRequest"
+    ],
+    "hostPermissions": [
+      "https://api.github.com/*",
+      "https://auth.serp.co/*",
+      "https://kick.com/*",
+      "https://*.kick.com/*"
+    ],
+    "matches": [
+      "https://kick.com/*",
+      "https://www.kick.com/*"
+    ],
+    "contentScripts": [
+      {
+        "matches": [
+          "https://kick.com/*",
+          "https://www.kick.com/*"
+        ],
+        "js": [
+          "site-config.js",
+          "logger.js",
+          "download-manager.js",
+          "content-bridge.js",
+          "provider-runtime.js",
+          "provider-native-media-v1.js",
+          "site-adapter.js",
+          "content.js",
+          "player-button.js"
+        ],
+        "runAt": "document_idle"
+      }
+    ],
+    "backgroundServiceWorker": "background-enhanced.js",
+    "backgroundType": "module",
+    "actionPopup": "popup.html",
+    "actionTitle": "Kick Clip Downloader",
+    "webAccessibleResources": [
+      {
+        "resources": [
+          "inject.js",
+          "styles/download-manager.css",
+          "styles/player-button.css"
+        ],
+        "matches": [
+          "<all_urls>"
+        ]
+      },
+      {
+        "resources": [
+          "offscreen.html",
+          "offscreen.js"
+        ],
+        "matches": [
+          "<all_urls>"
+        ]
+      },
+      {
+        "resources": [
+          "modules/**/*"
+        ],
+        "matches": [
+          "<all_urls>"
+        ]
+      }
+    ]
+  },
+  "siteConfig": {
+    "siteName": "Kick",
+    "popupTitle": "Kick Clip Downloader",
+    "activationTitle": "Activate Kick Clip Downloader",
+    "entitlement": "kick-clip-downloader",
+    "storagePrefix": "kick-clip-downloader",
+    "authBaseUrl": "https://auth.serp.co",
+    "productUrl": "https://serp.ly/kick-clip-downloader",
+    "repoOwner": "serpapps",
+    "repoName": "kick-clip-downloader",
+    "brandAccent": "#53fc18",
+    "brandAccentHover": "#3fd10f",
+    "logLevel": "debug"
+  },
+  "qa": {
+    "exampleUrl": "https://kick.com/xqc/clips/clip_01M6TKPP8Z5RHK3JE327AM1NB6",
+    "actions": [
+      {
+        "type": "clickPlayer",
+        "selectors": [
+          "video",
+          "[class*=\"player\"]",
+          "[class*=\"play\"]",
+          "button[aria-label*=\"lay\"]"
+        ],
+        "clicks": 1,
+        "waitAfterMs": 4000,
+        "fallbackPoints": [
+          {
+            "x": 640,
+            "y": 360
+          }
+        ]
+      }
+    ]
+  }
+}
